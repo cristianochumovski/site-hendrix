@@ -214,7 +214,7 @@ def pagina(caminho, titulo, descricao, corpo, ativo="", imagem_og=None, extra_he
 <link rel="icon" href="{pre}assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Asimovian&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/css/site.css">
 {extra_head}{ld}
 </head>

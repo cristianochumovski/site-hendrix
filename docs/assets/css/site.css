@@ -1,7 +1,7 @@
 /* Grupo Hendrix — folha de estilo principal
    Cores e fontes conforme o Manual de Identidade Visual:
    #4160E6 azul · #01203F azul-marinho · #F4FDFF gelo · #16151D grafite
-   Títulos: Asimovian · Textos: Mulish */
+   Títulos: Montserrat · Textos: Mulish */
 
 :root {
   --azul: #4160e6;
@@ -21,11 +21,12 @@
   --sombra: 0 10px 30px rgba(1, 32, 63, 0.10);
   --sombra-forte: 0 18px 50px rgba(1, 32, 63, 0.22);
   --largura: 1200px;
-  --fonte-titulo: "Asimovian", "Mulish", system-ui, sans-serif;
+  --fonte-titulo: "Montserrat", "Mulish", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --fonte-texto: "Mulish", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -40,10 +41,11 @@ img { max-width: 100%; display: block; }
 a { color: var(--azul); text-decoration: none; }
 a:hover { color: var(--azul-escuro); }
 h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 .6em; color: var(--marinho); }
-h1, h2 { font-family: var(--fonte-titulo); font-weight: 400; letter-spacing: .01em; }
-h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
-h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
-h3 { font-size: 1.22rem; font-weight: 800; }
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 800; letter-spacing: -0.015em; text-wrap: balance; }
+h3 { font-weight: 700; letter-spacing: -0.005em; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.1; }
+h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); }
+h3 { font-size: 1.18rem; }
 p { margin: 0 0 1em; }
 ul { padding-left: 1.2em; }
 :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 4px; }
@@ -55,10 +57,11 @@ ul { padding-left: 1.2em; }
 
 /* ---------- Botões ---------- */
 .btn {
+  font-family: var(--fonte-titulo); letter-spacing: .01em;
   display: inline-flex; align-items: center; justify-content: center; gap: .55em;
   padding: .9em 1.5em; border-radius: 999px; font-weight: 800; font-size: .98rem;
   border: 2px solid transparent; cursor: pointer; transition: transform .15s, background .15s, color .15s, border-color .15s;
-  font-family: var(--fonte-texto); line-height: 1.2; text-align: center;
+  line-height: 1.2; text-align: center;
 }
 .btn:hover { transform: translateY(-1px); }
 .btn svg { width: 1.15em; height: 1.15em; flex: none; }
@@ -145,7 +148,7 @@ ul { padding-left: 1.2em; }
 .confianca .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
 .confianca .item { padding: 26px 18px; border-left: 1px solid rgba(255,255,255,.08); display: flex; gap: 14px; align-items: center; }
 .confianca .item:first-child { border-left: 0; }
-.confianca .num { font-family: var(--fonte-titulo); font-size: 1.9rem; color: #fff; line-height: 1; white-space: nowrap; }
+.confianca .num { font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.9rem; color: #fff; line-height: 1; white-space: nowrap; }
 .confianca .rotulo { font-size: .86rem; color: #b8c4dc; line-height: 1.35; }
 .confianca svg { width: 34px; height: 34px; color: var(--azul); flex: none; }
 
@@ -230,7 +233,7 @@ a.chip:hover { background: var(--azul); color: #fff; }
 .passo { position: relative; padding-top: 62px; }
 .passo::before {
   counter-increment: passo; content: "0" counter(passo); position: absolute; top: 0; left: 0;
-  font-family: var(--fonte-titulo); font-size: 2.4rem; color: var(--azul); line-height: 1;
+  font-family: var(--fonte-titulo); font-weight: 800; font-size: 2.2rem; color: var(--azul); line-height: 1;
 }
 .passo p { color: var(--texto-suave); }
 .secao-escura .passo p { color: #b9c5de; }
@@ -247,7 +250,7 @@ a.chip:hover { background: var(--azul); color: #fff; }
   width: 200px; height: 200px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); display: grid; place-items: center; margin: 0 auto 10px;
   background: radial-gradient(circle, rgba(65,96,230,.45), transparent 70%);
 }
-.garantia .selo-grande .circulo span { font-family: var(--fonte-titulo); font-size: 3.4rem; line-height: 1; }
+.garantia .selo-grande .circulo span { font-family: var(--fonte-titulo); font-weight: 800; font-size: 3.4rem; line-height: 1; }
 .garantia .selo-grande small { display: block; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; color: #b9c8ff; }
 
 /* Cartões de serviço */
@@ -312,7 +315,7 @@ a.chip:hover { background: var(--azul); color: #fff; }
 /* Números */
 .numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .numero { border-top: 3px solid var(--azul); padding-top: 18px; }
-.numero strong { display: block; font-family: var(--fonte-titulo); font-weight: 400; font-size: 2.6rem; color: var(--marinho); line-height: 1.05; }
+.numero strong { display: block; font-family: var(--fonte-titulo); font-weight: 800; font-size: 2.4rem; color: var(--marinho); line-height: 1.05; }
 .numero span { color: var(--texto-suave); font-size: .95rem; }
 
 /* Formulários */
