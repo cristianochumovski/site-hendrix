@@ -79,12 +79,19 @@ ul { padding-left: 1.2em; }
 
 /* ---------- Barra superior ---------- */
 .topo-barra { background: var(--noite); color: #c9d2e3; font-size: .84rem; }
-.topo-barra .container { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 40px; flex-wrap: wrap; }
+.topo-barra .container { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 46px; flex-wrap: wrap; }
 .topo-barra a { color: #e6ecf7; }
 .topo-barra a:hover { color: #fff; }
 .topo-barra .lado { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
 .topo-barra .selo { color: #9fb0d4; }
 .topo-barra .selo strong { color: #fff; }
+.grupo-marcas { gap: 18px !important; }
+.grupo-marcas .grupo-rotulo { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: #8ea0c6; padding-right: 16px; border-right: 1px solid rgba(255,255,255,.15); }
+.grupo-marcas a { display: inline-flex; opacity: .82; transition: opacity .15s; }
+.grupo-marcas a:hover { opacity: 1; }
+.grupo-marcas img { height: 26px; width: auto; }
+.selo-mobile { display: none; }
+.pilar-logo { height: 34px; width: auto; max-width: 100%; margin-bottom: 14px; object-fit: contain; object-position: left; }
 
 /* ---------- Cabeçalho ---------- */
 .cabecalho { position: sticky; top: 0; z-index: 50; background: var(--marinho); box-shadow: 0 2px 18px rgba(0,0,0,.18); }
@@ -427,6 +434,8 @@ a.chip:hover { background: var(--azul); color: #fff; }
   .garantia { padding: 36px 26px; }
   .beneficios { grid-template-columns: 1fr; }
   .topo-barra .esconder-mobile { display: none; }
+  .grupo-marcas { display: none !important; }
+  .selo-mobile { display: inline; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }

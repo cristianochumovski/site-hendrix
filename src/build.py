@@ -111,10 +111,15 @@ def cabecalho(pre, ativo):
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="topo-barra">
   <div class="container">
-    <div class="lado">
-      <span class="selo">Autorizada pela Polícia Federal · <strong>Alvará nº {EMPRESA['alvara']}</strong></span>
+    <div class="lado grupo-marcas" aria-label="Empresas do Grupo Hendrix">
+      <span class="grupo-rotulo">Grupo Hendrix</span>
+      <a href="{pre}servicos/#seguranca"><img src="{pre}assets/logo/seguranca-privada-branco.png" alt="Hendrix Segurança Privada" height="26"></a>
+      <a href="{pre}servicos/#facilities"><img src="{pre}assets/logo/facilities-branco.png" alt="Hendrix Serviços Facilities" height="26"></a>
+      <a href="{pre}servicos/alarme-monitorado/"><img src="{pre}assets/logo/hendrix-alarmes-branco.svg" alt="Hendrix Alarmes Monitorados" height="26"></a>
     </div>
+    <span class="selo selo-mobile">Autorizada pela Polícia Federal · <strong>Alvará nº {EMPRESA['alvara']}</strong></span>
     <div class="lado">
+      <span class="selo esconder-mobile">Alvará PF nº {EMPRESA['alvara']}</span>
       {tel_html()}
       <a class="esconder-mobile" href="mailto:{EMPRESA['email']}">{EMPRESA['email']}</a>
       <a class="esconder-mobile" href="{pre}trabalhe-conosco/">Trabalhe conosco</a>
@@ -338,12 +343,15 @@ def home():
 </div>"""
 
         pilares_img = {"seguranca": "vig_viatura", "tecnologia": "central_2", "facilities": "recepcao"}
+        pilares_logo = {"seguranca": ("seguranca-privada-azul.png", "Hendrix Segurança Privada"),
+                        "tecnologia": ("hendrix-alarmes.svg", "Hendrix Alarmes Monitorados"),
+                        "facilities": ("facilities-azul.png", "Hendrix Serviços Facilities")}
         pilares = ""
         for g, nome, desc in GRUPOS:
             itens = "".join('<li><a href="%s">%s</a></li>' % (url_servico(s, pre), E(s["titulo"])) for s in SERVICOS if s["grupo"] == g)
             pilares += f"""<article class="pilar revelar">
   <div class="pilar-img"><img src="{img_src(pilares_img[g], pre)}" alt="" loading="lazy"><span class="tag">{nome}</span></div>
-  <div class="pilar-corpo"><p style="color:var(--texto-suave)">{E(desc)}</p><ul>{itens}</ul></div>
+  <div class="pilar-corpo"><img class="pilar-logo" src="{pre}assets/logo/{pilares_logo[g][0]}" alt="{pilares_logo[g][1]}" loading="lazy"><p style="color:var(--texto-suave)">{E(desc)}</p><ul>{itens}</ul></div>
 </article>"""
 
         difs = "".join(f'<div class="cartao revelar"><div class="icone">{icone(ic)}</div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for ic, t, d in DIFERENCIAIS)
@@ -383,9 +391,9 @@ def home():
 
 <section class="secao secao-alt">
   <div class="container">
-    <div class="secao-cab"><span class="eyebrow eyebrow-escuro">O que fazemos</span>
-      <h2>Segurança, tecnologia e facilities em um só parceiro</h2>
-      <p>Você pode contratar um serviço ou reunir tudo em um contrato, com a mesma gestão e um único ponto de contato.</p></div>
+    <div class="secao-cab"><span class="eyebrow eyebrow-escuro">Empresas do Grupo Hendrix</span>
+      <h2>Três especialidades, um só parceiro</h2>
+      <p>O Grupo Hendrix reúne segurança privada, alarmes monitorados e serviços de facilities. Você pode contratar uma empresa ou reunir tudo em um contrato, com a mesma gestão e um único ponto de contato.</p></div>
     <div class="grade g3">{pilares}</div>
   </div>
 </section>
