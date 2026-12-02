@@ -66,6 +66,8 @@ IMG = {
     "cameras": unsplash("photo-1496368077930-c1e31b4e5b44"),
     "camera_poste": unsplash("photo-1528312635006-8ea0bc49ec63"),
     "estrada": unsplash("photo-1670509295484-df0c2512fec4"),
+    "vigia_dia": "assets/img/vigia-dia-viatura.jpg",
+    "vigia_noite": "assets/img/vigia-noite-rua.jpg",
     "catraca": unsplash("photo-1762438442169-4826260f0ca4"),
     "casa_noite": unsplash("photo-1748063578185-3d68121b11ff"),
 }
@@ -246,6 +248,21 @@ SERVICOS = [
     },
     # ------------------------------------------------------------------ TECNOLOGIA
     {
+        "slug": "vigia-remoto", "grupo": "tecnologia", "icone": "totem",
+        "titulo": "Vigia Remoto",
+        "resumo": "Totem de monitoramento com inteligência artificial, energia solar e central 24h. Vigilância visível onde não há posto fixo.",
+        "img": "vigia_dia",
+        "titulo_seo": "Vigia Remoto: Totem de Monitoramento com IA",
+        "ideal": ["condominios", "comercio-e-varejo", "industrias", "logistica-e-transporte", "empresas-e-escritorios"],
+        "faq": [
+            ("O Vigia Remoto substitui um vigilante?", "Em muitos locais, sim: ele cobre áreas abertas 24 horas sem escala de pessoal. Onde há fluxo de pessoas ou risco maior, recomendamos combinar o totem com vigilância presencial. Definimos isso no diagnóstico gratuito."),
+            ("O que acontece quando a IA detecta algo?", "O alerta chega na hora à central de monitoramento da Hendrix. Um operador verifica as imagens e, se for necessário, aciona a equipe tática, o responsável pelo local e a polícia."),
+            ("Precisa de obra para instalar?", "O totem é instalado em base própria e tem painel solar. Na visita técnica avaliamos o ponto de instalação, a energia e a conexão do local."),
+            ("Quais recursos de IA estão disponíveis?", "Reconhecimento facial, leitura de placas (LPR), zona de intrusão, proteção de perímetro e detecção de EPI. Por ser um software próprio da Hendrix, as regras são configuradas de acordo com cada local."),
+            ("Como ficam as imagens e a LGPD?", "As imagens são tratadas apenas para a finalidade de segurança definida em contrato, com acesso restrito e controlado."),
+        ],
+    },
+    {
         "slug": "central-de-monitoramento", "grupo": "tecnologia", "icone": "monitor",
         "titulo": "Central de Monitoramento 24h",
         "resumo": "Central própria, com operadores acompanhando câmeras e alarmes 24 horas e acionando a equipe tática na hora.",
@@ -375,30 +392,6 @@ SERVICOS = [
         "faq": [
             ("Preciso de câmeras especiais?", "Em geral não. Avaliamos as câmeras existentes e indicamos ajustes de posição ou troca apenas onde for necessário."),
             ("Como ficam os dados de imagem e LGPD?", "As imagens são tratadas com controle de acesso e finalidade definida em contrato, seguindo a Lei Geral de Proteção de Dados."),
-        ],
-    },
-    {
-        "slug": "totens-de-seguranca", "grupo": "tecnologia", "icone": "totem",
-        "titulo": "Totens de Segurança",
-        "resumo": "Totens com câmeras, iluminação e comunicação com a central para estacionamentos, áreas abertas e perímetros.",
-        "img": "camera_poste",
-        "titulo_seo": "Totens de Monitoramento e Segurança",
-        "intro": "O totem de segurança é um ponto de vigilância inteligente que pode ser instalado onde não faz sentido manter um posto fixo: estacionamentos, pátios, praças e canteiros. Ele inibe ações pela presença e envia imagens e alertas para a central Hendrix.",
-        "inclui": [
-            "Totem com câmeras de alta definição e iluminação",
-            "Comunicação com a central (áudio e alertas, conforme o modelo)",
-            "Integração com a análise de vídeo com IA",
-            "Instalação, manutenção e monitoramento 24h",
-        ],
-        "beneficios": [
-            ("Presença visível", "Efeito dissuasivo em áreas abertas."),
-            ("Rápido de instalar", "Ideal também para locais temporários."),
-            ("Custo menor que um posto", "Cobertura 24h sem escala de pessoal."),
-            ("Integrado", "Alertas direto para quem pode agir."),
-        ],
-        "ideal": ["comercio-e-varejo", "condominios", "industrias", "logistica-e-transporte"],
-        "faq": [
-            ("O totem pode ser instalado em área sem rede elétrica?", "Depende do modelo. Avaliamos o local e indicamos a melhor solução."),
         ],
     },
     # ------------------------------------------------------------------ FACILITIES
@@ -543,7 +536,7 @@ SEGMENTOS = [
             "Custo alto da folha de portaria 24h",
             "Reclamações sobre atendimento e limpeza",
         ],
-        "servicos": ["portaria-remota", "portaria-e-recepcao", "vigilancia-desarmada", "controle-de-acesso", "central-de-monitoramento", "limpeza-e-conservacao", "jardinagem"],
+        "servicos": ["portaria-remota", "vigia-remoto", "portaria-e-recepcao", "vigilancia-desarmada", "controle-de-acesso", "central-de-monitoramento", "limpeza-e-conservacao", "jardinagem"],
     },
     {
         "slug": "industrias", "icone": "fabrica", "titulo": "Indústrias",
@@ -571,7 +564,7 @@ SEGMENTOS = [
             "Pátios abertos e com pouca iluminação",
             "Necessidade de registro de entradas e saídas",
         ],
-        "servicos": ["escolta-armada", "vigilancia-armada", "analise-de-video-com-ia", "totens-de-seguranca", "controle-de-acesso", "pronta-resposta"],
+        "servicos": ["escolta-armada", "vigilancia-armada", "analise-de-video-com-ia", "vigia-remoto", "controle-de-acesso", "pronta-resposta"],
     },
     {
         "slug": "comercio-e-varejo", "icone": "loja", "titulo": "Comércio e Varejo",
@@ -585,7 +578,7 @@ SEGMENTOS = [
             "Atendimento a disparos de alarme de madrugada",
             "Segurança de clientes e funcionários",
         ],
-        "servicos": ["vigilancia-desarmada", "alarme-monitorado", "pronta-resposta", "central-de-monitoramento", "totens-de-seguranca", "limpeza-e-conservacao"],
+        "servicos": ["vigilancia-desarmada", "alarme-monitorado", "pronta-resposta", "central-de-monitoramento", "vigia-remoto", "limpeza-e-conservacao"],
     },
     {
         "slug": "saude", "icone": "saude", "titulo": "Saúde",

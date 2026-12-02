@@ -141,7 +141,7 @@ def cabecalho(pre, ativo):
           <button class="menu-link{at('segmentos')}" data-submenu="sub-segmentos" aria-expanded="false">Segmentos {icone('seta', 'seta')}</button>
           <div class="submenu submenu-simples" id="sub-segmentos"><h4>Soluções para</h4><ul>{segs}</ul><div class="ver-todos"><a class="link-seta" href="{pre}segmentos/">Todos os segmentos</a></div></div>
         </li>
-        <li><a class="menu-link{at('tecnologia')}" href="{pre}servicos/analise-de-video-com-ia/">Tecnologia</a></li>
+        <li><a class="menu-link{at('tecnologia')}" href="{pre}servicos/vigia-remoto/">Vigia Remoto</a></li>
         <li><a class="menu-link{at('contato')}" href="{pre}contato/">Contato</a></li>
       </ul>
       <a class="btn btn-primario" href="{pre}orcamento/">Solicitar orçamento</a>
@@ -326,7 +326,7 @@ def home():
          ["portaria-e-recepcao", "vigilancia-desarmada", "limpeza-e-conservacao", "apoio-administrativo", "zeladoria-compartilhada"]),
         ("comercio-e-varejo", "loja", "Comércio", "shopping",
          "Prevenção de perdas na loja e resposta rápida quando o alarme dispara fora do horário.",
-         ["alarme-monitorado", "pronta-resposta", "vigilancia-desarmada", "central-de-monitoramento", "totens-de-seguranca"]),
+         ["alarme-monitorado", "pronta-resposta", "vigilancia-desarmada", "central-de-monitoramento", "vigia-remoto"]),
     ]
 
     def corpo(pre):
@@ -442,6 +442,23 @@ def home():
   </div>
 </section>
 
+<section class="secao secao-escura vigia-home">
+  <div class="container dividido inverso">
+    <div class="dividido-img vigia-home-img"><img src="{pre}assets/img/vigia-noite-avenida.jpg" alt="Totem Vigia Remoto da Hendrix à noite" loading="lazy"></div>
+    <div>
+      <span class="eyebrow">Novo · Tecnologia Hendrix</span>
+      <h2>Vigia Remoto: o totem que vigia, analisa e chama a equipe</h2>
+      <p>Totem de monitoramento com IA própria, energia solar, giroflex e ligação direta com a central 24h e a equipe tática. Ideal para ruas de condomínio, estacionamentos, pátios e obras.</p>
+      <ul class="check">
+        <li>Reconhecimento facial e leitura de placas</li>
+        <li>Zona de intrusão, perímetro e detecção de EPI</li>
+        <li>Resposta humana 24h, não só gravação</li>
+      </ul>
+      <a class="btn btn-primario" href="{pre}servicos/vigia-remoto/">Conhecer o Vigia Remoto</a>
+    </div>
+  </div>
+</section>
+
 <section class="secao secao-alt">
   <div class="container">
     <div class="secao-cab"><span class="eyebrow eyebrow-escuro">Estrutura real</span>
@@ -523,6 +540,136 @@ def pagina_servico(s):
           faq_jsonld(s["faq"])]
     pagina("servicos/%s/index.html" % s["slug"], s["titulo_seo"], s["resumo"] + " Hendrix Segurança, autorizada pela Polícia Federal.",
            corpo, ativo="tecnologia" if s["slug"] == "analise-de-video-com-ia" else "servicos", imagem_og=IMG[s["img"]], jsonld=ld)
+
+
+def pagina_vigia():
+    s = SERV["vigia-remoto"]
+    recursos = [
+        ("pessoa", "Reconhecimento facial", "Identifica rostos cadastrados e listas de alerta, e avisa a central quando alguém de interesse aparece."),
+        ("caminhao", "Leitura de placas (LPR)", "Lê placas de veículos automaticamente e registra entradas, saídas e veículos suspeitos."),
+        ("escudo", "Zona de intrusão", "Cria áreas virtuais proibidas: se alguém entra fora do horário, o alerta sai na hora."),
+        ("olho", "Proteção de perímetro", "Linha virtual em muros, cercas e portões para detectar quem tenta cruzar o limite."),
+        ("check", "Detecção de EPI", "Confere o uso de capacete, colete e outros equipamentos em indústrias e obras."),
+        ("sirene", "Giroflex e iluminação", "Luz forte e giroflex azul deixam a presença da segurança clara, de dia e de noite."),
+        ("folha", "Energia solar", "Painel solar no topo do totem, que reduz a dependência da rede elétrica do local."),
+        ("monitor", "Central Hendrix 24h", "Cada alerta é verificado por um operador da nossa central própria, em Curitiba."),
+    ]
+    usos = [("predio", "Condomínios e ruas"), ("loja", "Comércio e estacionamentos"), ("fabrica", "Indústrias e pátios"),
+            ("caminhao", "Logística e cargas"), ("maleta", "Empresas e sedes"), ("evento", "Obras e eventos")]
+
+    def corpo(pre):
+        rec = "".join(f'<div class="cartao revelar"><div class="icone">{icone(ic)}</div><h3>{E(t)}</h3><p>{E(d)}</p></div>' for ic, t, d in recursos)
+        uso = "".join(f'<div class="uso">{icone(ic)}<span>{E(t)}</span></div>' for ic, t in usos)
+        return f"""
+<section class="hero hero-produto">
+  <div class="container produto-grade">
+    <div>
+      <nav class="migalhas" aria-label="Você está em"><a href="{pre}">Início</a> <span>/</span> <a href="{pre}servicos/">Serviços</a> <span>/</span> Tecnologia</nav>
+      <span class="eyebrow">Tecnologia Hendrix · Proteção ativa 24h</span>
+      <h1>Vigia Remoto</h1>
+      <p class="sub">O totem de monitoramento da Hendrix. Câmeras com inteligência artificial, energia solar, giroflex e conexão direta com a nossa central 24h e a equipe tática. Vigilância visível onde não faz sentido manter um posto fixo.</p>
+      <div class="selos-produto">
+        <span>{icone('olho')}IA com software próprio</span><span>{icone('folha')}Energia solar</span><span>{icone('monitor')}Central 24h</span><span>{icone('sirene')}Equipe tática</span>
+      </div>
+      <div class="acoes">
+        <a class="btn btn-primario" href="{pre}orcamento/?servico=vigia-remoto">Quero um Vigia Remoto</a>
+        <a class="btn btn-contorno" href="#como-funciona">Como funciona</a>
+      </div>
+    </div>
+    <figure class="produto-foto"><img src="{pre}assets/img/vigia-noite-rua.jpg" alt="Totem Vigia Remoto da Hendrix iluminado à noite em uma avenida" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container dividido">
+    <div>
+      <span class="eyebrow eyebrow-escuro">O que é</span>
+      <h2>Um vigilante que não pisca, não falta e não dorme</h2>
+      <p class="lead" style="font-size:1.15rem">O Vigia Remoto é um totem instalado no seu condomínio, rua, pátio ou estacionamento. Ele combina câmeras com inteligência artificial, iluminação e giroflex, e fica ligado o tempo todo à central de monitoramento da Hendrix.</p>
+      <p>Muitos totens do mercado só gravam imagens. O Vigia Remoto analisa o que acontece em tempo real com o <strong>software de IA desenvolvido pela própria Hendrix</strong> e, quando detecta algo fora do normal, um operador verifica e a nossa <strong>equipe tática</strong> pode ser enviada ao local.</p>
+      <ul class="check">
+        <li>Presença ostensiva que inibe a ação antes que ela aconteça</li>
+        <li>Regras de IA configuradas para a realidade de cada local</li>
+        <li>Resposta humana: central própria e viaturas na rua 24h</li>
+      </ul>
+    </div>
+    <div class="video-produto">
+      <video src="{pre}assets/video/vigia-remoto.mp4" poster="{pre}assets/img/vigia-video-capa.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo do totem Vigia Remoto instalado"></video>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-escura">
+  <div class="container">
+    <div class="secao-cab"><span class="eyebrow">Recursos</span><h2>Inteligência artificial que trabalha para você</h2>
+      <p>Uma única estrutura, vários recursos. Você escolhe o que faz sentido para o seu local.</p></div>
+    <div class="grade g4">{rec}</div>
+  </div>
+</section>
+
+<section class="secao" id="como-funciona">
+  <div class="container">
+    <div class="secao-cab centro"><span class="eyebrow eyebrow-escuro">Como funciona</span><h2>Da detecção à ação em quatro passos</h2></div>
+    <div class="grade g4 passos">
+      <div class="passo revelar"><h3>Detecta</h3><p>As câmeras e a IA identificam pessoas, veículos, placas e movimentos fora do padrão.</p></div>
+      <div class="passo revelar"><h3>Alerta</h3><p>O evento chega na hora à central de monitoramento da Hendrix, com as imagens.</p></div>
+      <div class="passo revelar"><h3>Verifica</h3><p>Um operador confere a situação e entra em contato com o responsável pelo local.</p></div>
+      <div class="passo revelar"><h3>Age</h3><p>Se for preciso, a equipe tática vai até o local e as autoridades são acionadas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-alt">
+  <div class="container dividido inverso">
+    <div class="dividido-img"><img src="{pre}assets/img/vigia-noite-sede.jpg" alt="Vigia Remoto em frente à sede da Hendrix à noite" loading="lazy"></div>
+    <div>
+      <span class="eyebrow eyebrow-escuro">Onde usar</span>
+      <h2>Proteção para áreas abertas e locais sem posto fixo</h2>
+      <p>O Vigia Remoto cobre áreas em que manter um vigilante 24h seria caro ou pouco eficiente, e pode trabalhar junto com a vigilância presencial onde o risco é maior.</p>
+      <div class="usos">{uso}</div>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container">
+    <div class="secao-cab"><span class="eyebrow eyebrow-escuro">Por que o Vigia Remoto</span><h2>O que ele tem que outros totens não têm</h2></div>
+    <div class="grade g3">
+      <div class="cartao revelar"><div class="icone">{icone('olho')}</div><h3>Software próprio</h3><p>A IA foi desenvolvida pela Hendrix. Ajustamos regras, horários e alertas para o seu local, sem depender de fabricante.</p></div>
+      <div class="cartao revelar"><div class="icone">{icone('sirene')}</div><h3>Resposta com equipe tática</h3><p>Não ficamos só na gravação: a central verifica e a nossa equipe tática pode ir até o local, 24 horas por dia.</p></div>
+      <div class="cartao revelar"><div class="icone">{icone('escudo')}</div><h3>Empresa de segurança autorizada</h3><p>Operado por uma empresa de segurança privada autorizada pela Polícia Federal (Alvará nº {EMPRESA['alvara']}).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-alt">
+  <div class="container">
+    <div class="galeria">
+      <figure><img src="{pre}assets/img/vigia-dia-sede.jpg" alt="Vigia Remoto durante o dia" loading="lazy"><figcaption>Instalação na sede da Hendrix</figcaption></figure>
+      <figure><img src="{pre}assets/img/vigia-noite-avenida.jpg" alt="Vigia Remoto iluminando a avenida" loading="lazy"><figcaption>Iluminação e giroflex à noite</figcaption></figure>
+      <figure><img src="{pre}assets/img/vigia-dia-viatura.jpg" alt="Vigia Remoto ao lado de viatura Hendrix" loading="lazy"><figcaption>Integrado à equipe tática</figcaption></figure>
+      <figure><img src="{pre}assets/img/vigia-noite-calcada.jpg" alt="Vigia Remoto em calçada à noite" loading="lazy"><figcaption>Presença 24h</figcaption></figure>
+      <figure><img src="{pre}assets/img/central-7255.jpg" alt="Central de monitoramento Hendrix" loading="lazy"><figcaption>Central própria</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container" style="max-width:900px">{faq(s['faq'])}</div>
+</section>
+{faixa_cta(pre, 'Leve o Vigia Remoto para o seu local', 'Fazemos a visita técnica e o diagnóstico de risco sem custo e indicamos o melhor ponto de instalação.')}"""
+
+    ld = [{"@context": "https://schema.org", "@type": "Service", "name": "Vigia Remoto", "serviceType": "Totem de monitoramento com inteligência artificial",
+           "description": s["resumo"], "provider": {"@id": ORG_LD["@id"]}, "areaServed": {"@type": "State", "name": "Paraná"}},
+          faq_jsonld(s["faq"])]
+    pagina("servicos/vigia-remoto/index.html", s["titulo_seo"],
+           "Vigia Remoto da Hendrix: totem de monitoramento com IA (reconhecimento facial, leitura de placas, intrusão, perímetro e EPI), energia solar, central 24h e equipe tática.",
+           corpo, ativo="tecnologia", imagem_og="assets/img/vigia-dia-viatura.jpg", jsonld=ld)
+    # endereço antigo
+    destino = os.path.join(RAIZ, "servicos/totens-de-seguranca/index.html")
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    with open(destino, "w", encoding="utf-8") as f:
+        f.write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../vigia-remoto/"><link rel="canonical" href="%s/servicos/vigia-remoto/"><a href="../vigia-remoto/">Vigia Remoto</a>' % EMPRESA["dominio"])
 
 
 def pagina_servicos():
@@ -850,7 +997,9 @@ if __name__ == "__main__":
     home()
     pagina_servicos()
     for s in SERVICOS:
-        pagina_servico(s)
+        if s["slug"] != "vigia-remoto":
+            pagina_servico(s)
+    pagina_vigia()
     pagina_segmentos()
     for sg in SEGMENTOS:
         pagina_segmento(sg)
