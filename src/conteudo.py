@@ -422,6 +422,33 @@ SERVICOS = [
         ],
     },
     {
+        "slug": "controlador-de-acesso", "grupo": "facilities", "icone": "cracha",
+        "titulo": "Controlador de Acesso",
+        "resumo": "Profissional dedicado a controlar a entrada e a saída de pessoas, veículos e cargas na sua empresa.",
+        "img": "vig_sede",
+        "titulo_seo": "Controlador de Acesso Terceirizado para Empresas",
+        "intro": "O controlador de acesso é quem garante que só entra quem está autorizado. Ele identifica visitantes, prestadores e funcionários, confere veículos e cargas na entrada e na saída e registra tudo conforme as regras da sua empresa. É uma função de facilities, sem porte de arma, ideal para portões, guaritas, recepções e docas.",
+        "inclui": [
+            "Identificação e cadastro de visitantes, prestadores e funcionários",
+            "Controle de entrada e saída de veículos, caminhões e cargas",
+            "Conferência de notas, crachás e autorizações",
+            "Registro em livro, planilha ou sistema de controle de acesso",
+            "Operação de catracas, cancelas e portões",
+            "Cobertura de faltas e férias com reserva técnica",
+        ],
+        "beneficios": [
+            ("Quem entra, autorizado", "Ninguém passa sem identificação e liberação."),
+            ("Rastreabilidade", "Registro de horários, placas e responsáveis."),
+            ("Custo adequado", "Função de facilities, sem os custos da vigilância armada."),
+            ("Integração", "Pode ser combinado com vigilância, portaria remota e controle de acesso eletrônico."),
+        ],
+        "ideal": ["industrias", "logistica-e-transporte", "empresas-e-escritorios", "saude"],
+        "faq": [
+            ("Qual a diferença entre controlador de acesso e vigilante?", "O vigilante é formado em curso reconhecido pela Polícia Federal e atua na proteção do patrimônio. O controlador de acesso faz a triagem e o registro de pessoas e veículos, sem atribuições de vigilância. Muitas empresas combinam os dois."),
+            ("O controlador opera o sistema de acesso da empresa?", "Sim. Treinamos o profissional no sistema, nas catracas e nos procedimentos do local antes do início do posto."),
+        ],
+    },
+    {
         "slug": "limpeza-e-conservacao", "grupo": "facilities", "icone": "limpeza",
         "titulo": "Limpeza e Conservação",
         "resumo": "Equipes de limpeza com rotina definida, materiais adequados e supervisão para ambientes corporativos e condomínios.",
@@ -550,7 +577,7 @@ SEGMENTOS = [
             "Controle de prestadores, caminhões e visitantes",
             "Uso de EPI e segurança do trabalho",
         ],
-        "servicos": ["vigilancia-armada", "vigilancia-desarmada", "analise-de-video-com-ia", "controle-de-acesso", "central-de-monitoramento", "limpeza-e-conservacao", "jardinagem"],
+        "servicos": ["vigilancia-armada", "vigilancia-desarmada", "controlador-de-acesso", "analise-de-video-com-ia", "controle-de-acesso", "central-de-monitoramento", "limpeza-e-conservacao", "jardinagem"],
     },
     {
         "slug": "logistica-e-transporte", "icone": "caminhao", "titulo": "Logística e Transporte",
@@ -564,7 +591,7 @@ SEGMENTOS = [
             "Pátios abertos e com pouca iluminação",
             "Necessidade de registro de entradas e saídas",
         ],
-        "servicos": ["escolta-armada", "vigilancia-armada", "analise-de-video-com-ia", "vigia-remoto", "controle-de-acesso", "pronta-resposta"],
+        "servicos": ["escolta-armada", "vigilancia-armada", "analise-de-video-com-ia", "vigia-remoto", "controlador-de-acesso", "controle-de-acesso", "pronta-resposta"],
     },
     {
         "slug": "comercio-e-varejo", "icone": "loja", "titulo": "Comércio e Varejo",
@@ -592,7 +619,7 @@ SEGMENTOS = [
             "Situações de conflito em recepções e pronto atendimento",
             "Limpeza com padrão rigoroso",
         ],
-        "servicos": ["vigilancia-desarmada", "portaria-e-recepcao", "controle-de-acesso", "limpeza-e-conservacao", "apoio-administrativo"],
+        "servicos": ["vigilancia-desarmada", "portaria-e-recepcao", "controlador-de-acesso", "controle-de-acesso", "limpeza-e-conservacao", "apoio-administrativo"],
     },
     {
         "slug": "educacao", "icone": "escola", "titulo": "Educação",
@@ -620,7 +647,7 @@ SEGMENTOS = [
             "Rotatividade e faltas em postos terceirizados",
             "Dificuldade de falar com quem decide no fornecedor",
         ],
-        "servicos": ["portaria-e-recepcao", "controle-de-acesso", "vigilancia-desarmada", "limpeza-e-conservacao", "apoio-administrativo", "zeladoria-compartilhada", "seguranca-pessoal"],
+        "servicos": ["portaria-e-recepcao", "controlador-de-acesso", "controle-de-acesso", "vigilancia-desarmada", "limpeza-e-conservacao", "apoio-administrativo", "zeladoria-compartilhada", "seguranca-pessoal"],
     },
 ]
 

@@ -34,6 +34,7 @@ _I = {
     "digital": '<path d="M12 4a7 7 0 0 0-7 7v2"/><path d="M19 11a7 7 0 0 0-3.5-6"/><path d="M8.5 20c.9-1.8 1.5-4 1.5-6.5a2 2 0 0 1 4 0c0 2-.2 3.8-.8 5.5"/><path d="M5.5 17c.5-1 .5-2.5.5-4M17.5 17.5c.3-1.3.5-2.6.5-4"/>',
     "olho": '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     "totem": '<rect x="8" y="2" width="8" height="12" rx="1.5"/><circle cx="12" cy="6.5" r="2"/><path d="M12 14v6M8 22h8"/>',
+    "cracha": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M10 3v3h4V3"/><circle cx="12" cy="11" r="2.5"/><path d="M8.5 17c.6-1.8 1.9-2.7 3.5-2.7s2.9.9 3.5 2.7"/>',
     "recepcao": '<path d="M3 20h18"/><path d="M5 20v-6h14v6"/><circle cx="12" cy="7" r="3"/>',
     "limpeza": '<path d="M14 3l-3 9"/><path d="M6 21l2-9h7l2 9z"/><path d="M9.5 16v3M13.5 16v3"/>',
     "pasta": '<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/><path d="M3 12h18"/>',
@@ -320,10 +321,10 @@ def home():
          ["portaria-remota", "portaria-e-recepcao", "controle-de-acesso", "vigilancia-desarmada", "limpeza-e-conservacao"]),
         ("industrias", "fabrica", "Indústrias e logística", "galpao",
          "Perímetro protegido, controle de caminhões e prestadores e tecnologia que detecta invasões antes do prejuízo.",
-         ["vigilancia-armada", "analise-de-video-com-ia", "escolta-armada", "controle-de-acesso", "pronta-resposta"]),
+         ["vigilancia-armada", "controlador-de-acesso", "analise-de-video-com-ia", "escolta-armada", "pronta-resposta"]),
         ("empresas-e-escritorios", "maleta", "Empresas", "recepcao",
          "Segurança, recepção, limpeza e apoio em um contrato só, com atendimento direto pelos gestores.",
-         ["portaria-e-recepcao", "vigilancia-desarmada", "limpeza-e-conservacao", "apoio-administrativo", "zeladoria-compartilhada"]),
+         ["portaria-e-recepcao", "controlador-de-acesso", "vigilancia-desarmada", "limpeza-e-conservacao", "apoio-administrativo"]),
         ("comercio-e-varejo", "loja", "Comércio", "shopping",
          "Prevenção de perdas na loja e resposta rápida quando o alarme dispara fora do horário.",
          ["alarme-monitorado", "pronta-resposta", "vigilancia-desarmada", "central-de-monitoramento", "vigia-remoto"]),
@@ -989,6 +990,8 @@ def extras():
         f.write("</urlset>\n")
     with open(os.path.join(RAIZ, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % EMPRESA["dominio"])
+    with open(os.path.join(RAIZ, "CNAME"), "w") as f:
+        f.write("hendrixseguranca.com.br\n")
     with open(os.path.join(RAIZ, ".nojekyll"), "w") as f:
         f.write("")
 
